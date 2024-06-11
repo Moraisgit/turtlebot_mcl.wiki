@@ -108,3 +108,23 @@ To start seeing a map being built, play a dataset with the following command. Ch
 $ cd ~/datasets
 $ rosbag play <rosbag_file_name>.bag -r 3
 ```
+
+### AMCL
+
+For groundtruth one can use the [AMCL](https://wiki.ros.org/amcl) ROS package.
+
+To have the needed dependencies please follow what is documented at [**Setting up the Gazebo Environment**](#setting-up-the-gazebo-environment). If you have done so, please check that you have the following directory on your local machine `/opt/ros/<ros_distro>/share/turtlebot3_navigation`. Inside it you should have a directory `launch` with three launch files and we will be using the `turtlebot3_navigation.launch` file.
+
+Before launching anything, make sure to have a `roscore` running.
+
+Use the following commands to run AMCL. Change `/path/to/map.yaml` depending on your setup.
+```
+$ cd
+$ roslaunch turtlebot3_navigation turtlebot3_navigation.launch map_file:=/path/to/map.yaml
+```
+
+To start seeing particles in Rviz play a dataset with the following command. Change `datasets` and `<rosbag_file_name>` according to where you have the datasets stored and the name of the file you intend to play. The flag `-r 0.05` will decrease the speed that the rosbag is played so one can give a good pose estimate.
+```
+$ cd ~/datasets
+$ rosbag play <rosbag_file_name>.bag -r 0.05
+```
